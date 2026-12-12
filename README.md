@@ -1,32 +1,39 @@
-# Retail Sales Aggregation and Store-Type Comparison
-**Cameron Batts**
+# Retail Sales Analysis
 
-## Problem
-Turn department-level sales into comparable store-week summaries using validated joins and pandas aggregation.
+How do weekly sales compare across store types? This project rolls 421,570 department-level sales records up to store-week totals for 45 stores and compares the three store types.
+
+**Tools:** Python, pandas
+
+[View the report](https://cameron-batts.github.io/retail_sales_analysis.html) · [Notebook](Notebook/retail_sales_analysis.ipynb)
 
 ## Approach
-Read 421,570 department-week records and 45 store records, exclude holiday observations, validate the many-to-one store join, and sum sales by Store, Date and Type. Compare average store-week sales across store types.
+
+- Joined weekly department sales to store records (type and size), checking that each sales row matched exactly one store.
+- Excluded holiday weeks so ordinary weeks are compared like for like.
+- Summed department sales to store-week totals and averaged them by store type.
 
 ## Results
-Recomputed nonholiday averages were $1,369,654.70 for Type A, $816,921.64 for Type B and $472,741.57 for Type C. The overall average was $1,041,256.38 across observed nonholiday store-weeks. These are descriptive differences, not causal effects of store type.
 
-## Limitations
-Holiday weeks are excluded, so these figures do not describe full-year sales. Store size, location, department coverage and other confounders are not controlled. Negative sales records are retained. No forecasting, causal estimation or sales uplift was demonstrated.
+| Store type | Average sales per non-holiday week |
+| --- | ---: |
+| A | $1.37M |
+| B | $817K |
+| C | $473K |
 
-## Data
-Data/sales.csv and Data/stores.csv are included. Dates are day/month/year. The original repository did not document an upstream source or redistribution license; provenance remains unverified.
+Type A stores average 1.7 times the weekly sales of Type B and 2.9 times Type C. The overall average is $1.04M per store-week.
 
-## Verification
-Included-data code cells executed successfully during this update.
+## Notes
+
+- Holiday weeks are left out, so these are not full-year figures.
+- Store size and location are not controlled for, so the gap between types is descriptive, not a measure of what store type causes.
 
 ## Run
+
 ```bash
 python -m pip install -r requirements.txt
 jupyter lab
 ```
-Open [the notebook](Notebook/retail_sales_analysis.ipynb) and run cells in order. Dependencies are unpinned.
 
-## Files
-- [Analysis report](Reports/retail_sales_analysis.html)
-- [Original PDF](Report/retail_sales_analysis.pdf): historical export; may predate corrections.
-- [Live portfolio report](https://cameron-batts.github.io/retail_sales_analysis.html)
+Then open `Notebook/retail_sales_analysis.ipynb` and run the cells in order. [PDF report](Report/retail_sales_analysis.pdf)
+
+**Author:** Cameron Batts · [Portfolio](https://cameron-batts.github.io)
